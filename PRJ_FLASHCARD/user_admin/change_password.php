@@ -38,68 +38,91 @@ include __DIR__ . "/../includes/header.php";
 
 ?>
 
-<h1>Đổi mật khẩu</h1>
+<div class="container">
 
-<form
-    action="process_change_password.php"
-    method="POST"
->
+    <div class="card">
 
-    <div>
-        <label for="current_password">
-            Mật khẩu hiện tại
-        </label>
+        <h1 class="page-title">
+            Đổi mật khẩu
+        </h1>
 
-        <input
-            type="password"
-            id="current_password"
-            name="current_password"
-            required
+        <form
+            action="process_change_password.php"
+            method="POST"
         >
+
+            <div class="form-group">
+
+                <label for="current_password">
+                    Mật khẩu hiện tại
+                </label>
+
+                <input
+                    type="password"
+                    id="current_password"
+                    name="current_password"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="new_password">
+                    Mật khẩu mới
+                </label>
+
+                <input
+                    type="password"
+                    id="new_password"
+                    name="new_password"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="confirm_password">
+                    Xác nhận mật khẩu mới
+                </label>
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Đổi mật khẩu
+            </button>
+
+        </form>
+
     </div>
 
 
-    <div>
-        <label for="new_password">
-            Mật khẩu mới
-        </label>
+    <div class="back-action">
 
-        <input
-            type="password"
-            id="new_password"
-            name="new_password"
-            required
+        <a
+            href="profile.php"
+            class="btn btn-secondary"
         >
+            Quay lại hồ sơ
+        </a>
+
     </div>
 
-
-    <div>
-        <label for="confirm_password">
-            Xác nhận mật khẩu mới
-        </label>
-
-        <input
-            type="password"
-            id="confirm_password"
-            name="confirm_password"
-            required
-        >
-    </div>
-
-
-    <button type="submit">
-        Đổi mật khẩu
-    </button>
-
-</form>
-
-
-<p>
-    <a href="profile.php">
-        Quay lại hồ sơ
-    </a>
-</p>
-
+</div>
 <?php
 
 include __DIR__ . "/../includes/footer.php";

@@ -48,90 +48,106 @@ if ($user == null) {
 include __DIR__ . "/../includes/header.php";
 
 ?>
+<div class="container">
 
-<h1>Cài đặt</h1>
+    <div class="card">
+
+        <h1 class="page-title">
+            Cài đặt
+        </h1>
 
 
-<form
-    action="process_settings.php"
-    method="POST"
->
-
-    <div>
-
-        <label for="theme">
-            Giao diện
-        </label>
-
-        <select
-            id="theme"
-            name="theme"
+        <form
+            action="process_settings.php"
+            method="POST"
         >
 
-            <option
-                value="light"
-                <?php
-                if ($user["theme"] == "light") {
-                    echo "selected";
-                }
-                ?>
+            <div class="form-group">
+
+                <label for="theme">
+                    Giao diện
+                </label>
+
+                <select
+                    id="theme"
+                    name="theme"
+                >
+
+                    <option
+                        value="light"
+                        <?php
+                        if ($user["theme"] == "light") {
+                            echo "selected";
+                        }
+                        ?>
+                    >
+                        Sáng
+                    </option>
+
+
+                    <option
+                        value="dark"
+                        <?php
+                        if ($user["theme"] == "dark") {
+                            echo "selected";
+                        }
+                        ?>
+                    >
+                        Tối
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        name="notif_email"
+                        value="1"
+
+                        <?php
+                        if ($user["notif_email"] == 1) {
+                            echo "checked";
+                        }
+                        ?>
+                    >
+
+                    Nhận thông báo qua Email
+
+                </label>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn"
             >
-                Sáng
-            </option>
+                Lưu cài đặt
+            </button>
 
-
-            <option
-                value="dark"
-                <?php
-                if ($user["theme"] == "dark") {
-                    echo "selected";
-                }
-                ?>
-            >
-                Tối
-            </option>
-
-        </select>
+        </form>
 
     </div>
 
 
-    <div>
+    <div class="back-action">
 
-        <label>
-
-            <input
-                type="checkbox"
-                name="notif_email"
-                value="1"
-
-                <?php
-                if ($user["notif_email"] == 1) {
-                    echo "checked";
-                }
-                ?>
-            >
-
-            Nhận thông báo qua Email
-
-        </label>
+        <a
+            href="profile.php"
+            class="btn btn-secondary"
+        >
+            Quay lại hồ sơ
+        </a>
 
     </div>
 
-
-    <button type="submit">
-        Lưu cài đặt
-    </button>
-
-</form>
-
-
-<p>
-    <a href="profile.php">
-        Quay lại hồ sơ
-    </a>
-</p>
-
+</div>
 
 <?php
 

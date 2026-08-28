@@ -53,100 +53,131 @@ if ($user == null) {
 include __DIR__ . "/../includes/header.php";
 
 ?>
+<div class="container">
 
-<h1>Hồ sơ cá nhân</h1>
+    <div class="card">
+
+        <h1 class="page-title">
+            Hồ sơ cá nhân
+        </h1>
 
 
-<form
-    action="process_update_profile.php"
-    method="POST"
->
-
-    <div>
-
-        <label for="name">
-            Họ và tên
-        </label>
-
-        <input
-            type="text"
-            id="name"
-            name="name"
-            value="<?php echo htmlspecialchars($user["name"]); ?>"
-            required
+        <form
+            action="process_update_profile.php"
+            method="POST"
         >
+
+            <div class="form-group">
+
+                <label for="name">
+                    Họ và tên
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="<?php echo htmlspecialchars($user["name"]); ?>"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="<?php echo htmlspecialchars($user["email"]); ?>"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="interests">
+                    Sở thích / Chủ đề quan tâm
+                </label>
+
+                <input
+                    type="text"
+                    id="interests"
+                    name="interests"
+                    value="<?php echo htmlspecialchars($user["interests"] ?? ""); ?>"
+                >
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <div class="profile-row">
+
+                    <div class="profile-label">
+                        Vai trò
+                    </div>
+
+                    <div>
+                        <?php echo htmlspecialchars($user["role"]); ?>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-row">
+
+                    <div class="profile-label">
+                        Ngày tạo
+                    </div>
+
+                    <div>
+                        <?php echo htmlspecialchars($user["created_at"]); ?>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Cập nhật hồ sơ
+            </button>
+
+        </form>
+
+
+        <div class="profile-actions">
+
+            <a
+                href="change_password.php"
+                class="btn btn-secondary"
+            >
+                Đổi mật khẩu
+            </a>
+
+            <a
+                href="settings.php"
+                class="btn btn-secondary"
+            >
+                Cài đặt
+            </a>
+
+        </div>
 
     </div>
 
-
-    <div>
-
-        <label for="email">
-            Email
-        </label>
-
-        <input
-            type="email"
-            id="email"
-            name="email"
-            value="<?php echo htmlspecialchars($user["email"]); ?>"
-            required
-        >
-
-    </div>
-
-
-    <div>
-
-        <label for="interests">
-            Sở thích / Chủ đề quan tâm
-        </label>
-
-        <input
-            type="text"
-            id="interests"
-            name="interests"
-            value="<?php echo htmlspecialchars($user["interests"] ?? ""); ?>"
-        >
-
-    </div>
-
-
-    <p>
-        Vai trò:
-        <strong>
-            <?php echo htmlspecialchars($user["role"]); ?>
-        </strong>
-    </p>
-
-
-    <p>
-        Ngày tạo tài khoản:
-        <?php echo htmlspecialchars($user["created_at"]); ?>
-    </p>
-
-
-    <button type="submit">
-        Cập nhật hồ sơ
-    </button>
-
-</form>
-
-
-<p>
-    <a href="change_password.php">
-        Đổi mật khẩu
-    </a>
-</p>
-
-
-<p>
-    <a href="settings.php">
-        Cài đặt
-    </a>
-</p>
-
-
+</div>
 <?php
 
 include __DIR__ . "/../includes/footer.php";

@@ -71,7 +71,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         die("Email không hợp lệ.");
     }
-
+/*
+Kiểm tra email có thuộc tài khoản khác không.
+*/
+    if (
+        isEmailUsedByOtherUser(
+            $conn,
+            $email,
+            $userId
+        )
+    ) {
+        die("Email này đã được sử dụng bởi tài khoản khác.");
+    }
 
     // 6. UPDATE.
     $result = updateUserProfile(

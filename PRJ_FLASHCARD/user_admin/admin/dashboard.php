@@ -58,76 +58,103 @@ include __DIR__ . "/../../includes/header.php";
 
 ?>
 
-<h1>Admin Dashboard</h1>
+<div class="container">
 
-<p>
-    Xin chào Admin,
-    <strong>
-        <?php
-        echo htmlspecialchars(
-            $_SESSION["user_name"]
-        );
-        ?>
-    </strong>
-</p>
+    <div class="card">
+
+        <h1 class="page-title">
+            Admin Dashboard
+        </h1>
+
+        <p class="admin-welcome">
+            Xin chào Admin,
+            <strong>
+                <?php
+                echo htmlspecialchars(
+                    $_SESSION["user_name"]
+                );
+                ?>
+            </strong>
+        </p>
 
 
-<div>
+        <div class="stats-grid">
 
-    <h2>
-        <?php echo $statistics["total_users"]; ?>
-    </h2>
+            <div class="stat-card">
 
-    <p>Tổng người dùng</p>
+                <div class="stat-number">
+                    <?php echo $statistics["total_users"]; ?>
+                </div>
+
+                <div class="stat-label">
+                    Tổng người dùng
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    <?php echo $statistics["total_sets"]; ?>
+                </div>
+
+                <div class="stat-label">
+                    Tổng bộ Flashcard
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    <?php echo $statistics["pending_sets"]; ?>
+                </div>
+
+                <div class="stat-label">
+                    Bộ đang chờ duyệt
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    <?php echo $statistics["study_sessions"]; ?>
+                </div>
+
+                <div class="stat-label">
+                    Tổng phiên học
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-actions">
+
+            <a
+                href="users.php"
+                class="btn"
+            >
+                Quản lý người dùng
+            </a>
+
+            <a
+                href="pending_sets.php"
+                class="btn btn-secondary"
+            >
+                Duyệt bộ Flashcard
+            </a>
+
+        </div>
+
+    </div>
 
 </div>
-
-
-<div>
-
-    <h2>
-        <?php echo $statistics["total_sets"]; ?>
-    </h2>
-
-    <p>Tổng bộ Flashcard</p>
-
-</div>
-
-
-<div>
-
-    <h2>
-        <?php echo $statistics["pending_sets"]; ?>
-    </h2>
-
-    <p>Bộ đang chờ duyệt</p>
-
-</div>
-
-
-<div>
-
-    <h2>
-        <?php echo $statistics["study_sessions"]; ?>
-    </h2>
-
-    <p>Tổng phiên học</p>
-
-</div>
-
-
-<p>
-    <a href="users.php">
-        Quản lý người dùng
-    </a>
-</p>
-
-<p>
-    <a href="pending_sets.php">
-        Duyệt bộ Flashcard
-    </a>
-</p>
-
 <?php
 
 include __DIR__ . "/../../includes/footer.php";

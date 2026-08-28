@@ -455,6 +455,12 @@ HÀM: getAdminStatistics()
 
 Mục đích:
 - Lấy số liệu tổng quan cho Admin Dashboard
+
+Thống kê:
+- Tổng người dùng
+- Tổng bộ Flashcard
+- Số bộ đang chờ duyệt
+- Tổng phiên học
 --------------------------------------------------
 */
 function getAdminStatistics($conn)
@@ -462,7 +468,7 @@ function getAdminStatistics($conn)
     $statistics = [];
 
 
-    // Tổng user.
+    // Tổng số tài khoản.
     $result = mysqli_query(
         $conn,
         "SELECT COUNT(*) AS total FROM users"
@@ -470,11 +476,10 @@ function getAdminStatistics($conn)
 
     $row = mysqli_fetch_assoc($result);
 
-    $statistics["total_users"] =
-        $row["total"];
+    $statistics["total_users"] = $row["total"];
 
 
-    // Tổng bộ Flashcard.
+    // Tổng số bộ Flashcard.
     $result = mysqli_query(
         $conn,
         "SELECT COUNT(*) AS total FROM flashcard_sets"
@@ -482,11 +487,10 @@ function getAdminStatistics($conn)
 
     $row = mysqli_fetch_assoc($result);
 
-    $statistics["total_sets"] =
-        $row["total"];
+    $statistics["total_sets"] = $row["total"];
 
 
-    // Bộ đang chờ duyệt.
+    // Bộ public đang chờ Admin duyệt.
     $result = mysqli_query(
         $conn,
         "
@@ -499,11 +503,10 @@ function getAdminStatistics($conn)
 
     $row = mysqli_fetch_assoc($result);
 
-    $statistics["pending_sets"] =
-        $row["total"];
+    $statistics["pending_sets"] = $row["total"];
 
 
-    // Tổng phiên học.
+    // Tổng số phiên học của toàn hệ thống.
     $result = mysqli_query(
         $conn,
         "SELECT COUNT(*) AS total FROM study_history"
@@ -511,9 +514,44 @@ function getAdminStatistics($conn)
 
     $row = mysqli_fetch_assoc($result);
 
-    $statistics["study_sessions"] =
-        $row["total"];
+    $statistics["study_sessions"] = $row["total"];
 
 
     return $statistics;
+}
+/*
+--------------------------------------------------
+- Kiểm tra email có đang được tài khoản khác sử dụng không
+--------------------------------------------------
+*/
+function isEmailUsedByOtherUser(
+    $conn,
+    $email,
+    $userId
+) {
+    $sql = "
+        SELECT id
+        FROM users
+        WHERE email = ?
+        AND id != ?
+        LIMIT 1
+    ";
+
+    $stmt = mysqli_prepare(
+        $conn,
+        $sql
+    );
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "si",
+        $email,
+        $userId
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+
+    return mysqli_num_rows($result) > 0;
 }

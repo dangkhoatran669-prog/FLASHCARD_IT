@@ -59,120 +59,155 @@ include __DIR__ . "/../../includes/header.php";
 
 ?>
 
-<h1>Bộ Flashcard chờ duyệt</h1>
+<div class="container">
+
+    <div class="page-header">
+
+        <h1 class="page-title">
+            Bộ Flashcard chờ duyệt
+        </h1>
+
+        <a
+            href="dashboard.php"
+            class="btn btn-secondary"
+        >
+            Quay lại Dashboard
+        </a>
+
+    </div>
 
 
-<?php if (mysqli_num_rows($pendingSets) > 0): ?>
+    <?php if (mysqli_num_rows($pendingSets) > 0): ?>
 
-    <?php while ($set = mysqli_fetch_assoc($pendingSets)): ?>
 
-        <div class="flashcard-set">
+        <div class="pending-list">
 
-            <h2>
-                <?php echo htmlspecialchars($set["title"]); ?>
-            </h2>
+            <?php while ($set = mysqli_fetch_assoc($pendingSets)): ?>
 
-            <p>
-                Người tạo:
-                <strong>
-                    <?php echo htmlspecialchars($set["owner_name"]); ?>
-                </strong>
-            </p>
+                <div class="card pending-card">
 
-            <p>
-                Chủ đề:
-                <?php echo htmlspecialchars($set["subject"]); ?>
-            </p>
+                    <div class="pending-card-header">
 
-            <p>
-                Mô tả:
-                <?php echo htmlspecialchars($set["description"]); ?>
-            </p>
+                        <h2 class="pending-title">
+                            <?php echo htmlspecialchars($set["title"]); ?>
+                        </h2>
 
-            <p>
-                Trạng thái:
-                <strong>
-                    <?php echo htmlspecialchars($set["status"]); ?>
-                </strong>
-            </p>
-            
-            <div>
+                        <span class="status-badge">
+                            <?php echo htmlspecialchars($set["status"]); ?>
+                        </span>
 
-                    <!--
-                    Duyệt bộ Flashcard.
+                    </div>
 
-                    Gửi ID của bộ thẻ sang:
-                    process_approve_set.php
 
-                    File xử lý sẽ đổi:
-                    status = pending
-                    thành:
-                    status = approved
-                    -->
-                    <form
-                        action="process_approve_set.php"
-                        method="POST"
-                        style="display: inline;"
-                    >
+                    <div class="profile-info">
 
-                        <input
-                            type="hidden"
-                            name="set_id"
-                            value="<?php echo $set["id"]; ?>"
+                        <div class="profile-row">
+
+                            <div class="profile-label">
+                                Người tạo
+                            </div>
+
+                            <div>
+                                <?php echo htmlspecialchars($set["owner_name"]); ?>
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-row">
+
+                            <div class="profile-label">
+                                Chủ đề
+                            </div>
+
+                            <div>
+                                <?php echo htmlspecialchars($set["subject"]); ?>
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-row">
+
+                            <div class="profile-label">
+                                Mô tả
+                            </div>
+
+                            <div>
+                                <?php echo htmlspecialchars($set["description"]); ?>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pending-actions">
+
+                        <form
+                            action="process_approve_set.php"
+                            method="POST"
                         >
 
-                        <button type="submit">
-                            Duyệt
-                        </button>
+                            <input
+                                type="hidden"
+                                name="set_id"
+                                value="<?php echo $set["id"]; ?>"
+                            >
 
-                    </form>
+                            <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+                                Duyệt
+                            </button>
+
+                        </form>
 
 
-                    <!--
-                    Từ chối bộ Flashcard.
-
-                    Gửi ID của bộ thẻ sang:
-                    process_reject_set.php
-
-                    File xử lý sẽ đổi:
-                    status = pending
-                    thành:
-                    status = rejected
-                    -->
-                    <form
-                        action="process_reject_set.php"
-                        method="POST"
-                        style="display: inline;"
-                    >
-
-                        <input
-                            type="hidden"
-                            name="set_id"
-                            value="<?php echo $set["id"]; ?>"
+                        <form
+                            action="process_reject_set.php"
+                            method="POST"
+                            onsubmit="return confirm('Bạn có chắc muốn từ chối bộ Flashcard này không?');"
                         >
 
-                        <button type="submit">
-                            Từ chối
-                        </button>
+                            <input
+                                type="hidden"
+                                name="set_id"
+                                value="<?php echo $set["id"]; ?>"
+                            >
 
-                    </form>
+                            <button
+                                type="submit"
+                                class="btn btn-danger"
+                            >
+                                Từ chối
+                            </button>
+
+                        </form>
+
+                    </div>
 
                 </div>
-            
+
+            <?php endwhile; ?>
+
         </div>
-        
-
-        <hr>
-
-    <?php endwhile; ?>
-
-<?php else: ?>
-
-    <p>Không có bộ Flashcard nào đang chờ duyệt.</p>
-
-<?php endif; ?>
 
 
+    <?php else: ?>
+
+        <div class="card empty-state">
+
+            <p>
+                Không có bộ Flashcard nào đang chờ duyệt.
+            </p>
+
+        </div>
+
+    <?php endif; ?>
+
+</div>
 <?php
 
 include __DIR__ . "/../../includes/footer.php";

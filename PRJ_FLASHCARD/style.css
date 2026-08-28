@@ -1,0 +1,602 @@
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ==================================================
+   THEME VARIABLES
+================================================== */
+
+/* Light Theme */
+:root,
+body.theme-light {
+    --bg-color: #f5f5f5;
+    --surface-color: #ffffff;
+
+    --text-color: #222222;
+    --muted-color: #666666;
+
+    --border-color: #dddddd;
+    --input-bg: #ffffff;
+
+    --link-color: #2563eb;
+}
+
+
+/* Dark Theme */
+body.theme-dark {
+    --bg-color: #181818;
+    --surface-color: #242424;
+
+    --text-color: #f2f2f2;
+    --muted-color: #b5b5b5;
+
+    --border-color: #444444;
+    --input-bg: #303030;
+
+    --link-color: #60a5fa;
+}
+
+
+/* ==================================================
+   BODY
+================================================== */
+
+body {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+header {
+    padding: 15px 30px;
+
+    background-color: var(--surface-color);
+
+    border-bottom:
+        1px solid var(--border-color);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* ==================================================
+   NAVIGATION
+================================================== */
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+
+/* ==================================================
+   MAIN
+================================================== */
+
+main {
+    padding: 30px;
+
+    min-height: 70vh;
+
+    background-color: var(--bg-color);
+}
+
+
+/* ==================================================
+   LINKS
+================================================== */
+
+main a {
+    color: var(--link-color);
+}
+
+
+/* ==================================================
+   FORM
+================================================== */
+
+input,
+textarea,
+select {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+
+    border:
+        1px solid var(--border-color);
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+footer {
+    padding: 20px;
+
+    text-align: center;
+
+    background-color: var(--surface-color);
+
+    color: var(--text-color);
+
+    border-top:
+        1px solid var(--border-color);
+}
+/* ==================================================
+   CONTAINER
+================================================== */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* ==================================================
+   CARD
+================================================== */
+
+.card {
+    padding: 24px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.page-title {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+
+/* ==================================================
+   FORM GROUP
+================================================== */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border-radius: 6px;
+}
+
+
+/* Checkbox không chiếm 100% */
+.form-group input[type="checkbox"] {
+    width: auto;
+}
+
+
+/* ==================================================
+   BUTTON
+================================================== */
+
+.btn {
+    display: inline-block;
+
+    padding: 10px 16px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: #666666;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+}
+
+/* ==================================================
+   PROFILE
+================================================== */
+
+.profile-info {
+    margin-bottom: 24px;
+}
+
+.profile-row {
+    display: flex;
+    gap: 10px;
+
+    padding: 12px 0;
+
+    border-bottom:
+        1px solid var(--border-color);
+}
+
+.profile-label {
+    min-width: 120px;
+    font-weight: bold;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+/* ==================================================
+   ADMIN DASHBOARD
+================================================== */
+
+.admin-welcome {
+    margin-bottom: 24px;
+}
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(180px, 1fr)
+        );
+
+    gap: 18px;
+
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    padding: 20px;
+
+    background-color:
+        var(--surface-color);
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius: 10px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: var(--muted-color);
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+/* ==================================================
+   PAGE HEADER
+================================================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.page-header .page-title {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   TABLE
+================================================== */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background-color:
+        var(--surface-color);
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 14px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid var(--border-color);
+}
+
+.data-table th {
+    font-weight: bold;
+
+    background-color:
+        var(--bg-color);
+}
+
+.data-table tbody tr:hover {
+    background-color:
+        var(--bg-color);
+}
+
+
+/* ==================================================
+   USER ROLE
+================================================== */
+
+.role-badge {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 6px;
+
+    background-color:
+        var(--bg-color);
+
+    border:
+        1px solid var(--border-color);
+
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   SMALL BUTTON
+================================================== */
+
+.btn-small {
+    padding: 6px 10px;
+
+    font-size: 14px;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .data-table {
+        min-width: 750px;
+    }
+}
+/* ==================================================
+   DANGER ZONE
+================================================== */
+
+.danger-zone {
+    margin-top: 28px;
+
+    padding: 20px;
+
+    border:
+        1px solid #dc2626;
+
+    border-radius: 10px;
+}
+
+.danger-zone h2 {
+    margin-top: 0;
+}
+/* ==================================================
+   PENDING SETS
+================================================== */
+
+.pending-list {
+    display: grid;
+    gap: 18px;
+}
+
+.pending-card {
+    margin-bottom: 0;
+}
+
+.pending-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 10px;
+}
+
+.pending-title {
+    margin: 0;
+}
+
+.status-badge {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background-color: var(--bg-color);
+
+    border:
+        1px solid var(--border-color);
+
+    font-size: 14px;
+}
+
+.pending-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.pending-actions form {
+    margin: 0;
+}
+
+.btn-success {
+    background-color: #16a34a;
+}
+
+.empty-state {
+    text-align: center;
+
+    color: var(--muted-color);
+}
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+
+        padding: 15px 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+
+    /* MAIN */
+    main {
+        padding: 20px 15px;
+    }
+
+
+    /* CONTAINER */
+    .container {
+        max-width: 100%;
+    }
+
+
+    /* CARD */
+    .card {
+        padding: 18px;
+    }
+
+
+    /* PAGE HEADER */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    /* PROFILE */
+    .profile-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .profile-label {
+        min-width: 0;
+    }
+
+
+    /* BUTTON GROUP */
+    .profile-actions,
+    .admin-actions,
+    .pending-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-actions .btn,
+    .admin-actions .btn,
+    .pending-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+
+    /* ADMIN STATS */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* TABLE */
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        min-width: 750px;
+    }
+
+
+    /* PENDING SET */
+    .pending-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

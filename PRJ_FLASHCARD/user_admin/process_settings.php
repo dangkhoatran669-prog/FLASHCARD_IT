@@ -61,7 +61,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $theme,
         $notifEmail
     );
-
+/*
+    SPRINT 2:
+    Cập nhật Session để giao diện đổi theme ngay
+    mà không cần đăng nhập lại.
+    */
+    $_SESSION["theme"] = $theme;
 
     if (!$result) {
         die("Cập nhật cài đặt thất bại.");
